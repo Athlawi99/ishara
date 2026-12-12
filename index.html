@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1d7a45"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<title>إشارة نموذج أولي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+/* VOICE everyday tool, calm and clear for deaf users and hearing speakers
+   IDEA the dictionary's own pages: green palm-logo ink, orange category bars under each sign
+   PICTURE the current sign drawn large on a stage, with its word bar beneath
+   COLOUR white ground, deep green ink, palm green primary, dictionary orange accent
+   TYPE IBM Plex Sans Arabic bold + regular
+   LAYOUT one column: input bar, big stage, word strip, controls; library and log below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#0f2e22,#e6f0ea);--mut:light-dark(#5b6f66,#9db3a8);--pri:light-dark(#1d7a45,#4cc27f);--pri2:light-dark(#e7f4ec,#173226);--acc:#e2761b;--line:light-dark(#dbe6df,#24372e);--card:light-dark(#f6faf7,#15211b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding-block:20px 40px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:34px;line-height:1.05;margin:0;letter-spacing:-.01em}
+h1 span{color:var(--pri)}
+.tag{color:var(--mut);font-size:14px;flex:1 1 200px}
+button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;padding:0 14px}
+button:hover{border-color:var(--pri)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--pri) 50%,transparent);outline-offset:2px}
+.pri{background:var(--pri);color:#fff;border-color:var(--pri);font-weight:700}
+.inbar{display:flex;gap:10px;align-items:stretch}
+#mic{width:64px;min-width:64px;border-radius:50%;height:64px;background:var(--pri);border:0;display:grid;place-items:center}
+#mic svg{width:28px;height:28px;fill:#fff}
+#mic.on{background:var(--acc);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--acc) 25%,transparent)}}
+@media(prefers-reduced-motion:reduce){#mic.on{animation:none}}
+#txt{flex:1;font:inherit;font-size:18px;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--bg);color:var(--ink);resize:none;min-height:64px}
+.hint{font-size:13px;color:var(--mut);margin:6px 4px 0;min-height:1.4em}
+.stage{margin-top:16px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.shot{position:relative;aspect-ratio:561/292;background:#fff;display:grid;place-items:center}
+.shot img{width:100%;height:100%;object-fit:contain;display:block}
+.miss{padding:24px;text-align:center}
+.miss b{display:block;font-size:clamp(30px,7vw,54px);line-height:1.1}
+.miss small{color:#5b6f66;font-size:15px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--acc);color:#fff;padding:10px 18px}
+.bar b{font-size:24px}
+.bar i{font-style:normal;font-size:15px;opacity:.9;direction:ltr}
+.desc img{width:100%;display:block;background:#fff}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px}
+.ctrl .count{margin-inline-start:auto;color:var(--mut);font-size:14px;white-space:nowrap}
+.strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chip{min-height:36px;border-radius:999px;padding:0 12px;font-size:15px}
+.chip.ok{background:var(--pri2);border-color:transparent}
+.chip.no{background:transparent;border-style:dashed;color:var(--mut)}
+.chip.cur{background:var(--pri);color:#fff;border-color:var(--pri)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+section{margin-top:30px;border-top:1px solid var(--line);padding-top:18px}
+h2{font-size:22px;margin:0 0 10px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.opt{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.opt input[type=range]{flex:1;accent-color:var(--pri)}
+.opt input[type=checkbox]{width:20px;height:20px;accent-color:var(--pri)}
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+#q{font:inherit;width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cell{padding:0;overflow:hidden;text-align:start;min-height:0;display:block;background:var(--card)}
+.cell img{width:100%;aspect-ratio:561/292;object-fit:cover;display:block;background:#fff}
+.cell span{display:block;padding:6px 10px;font-size:14px;font-weight:500}
+.cell em{display:block;padding:0 10px 6px;font-style:normal;font-size:12px;color:var(--acc)}
+#log li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}
+#log ol{padding:0;margin:0;list-style:none}
+.note{font-size:13px;color:var(--mut);margin-top:24px}
+#card{position:fixed;inset:0;background:var(--pri);color:#fff;display:grid;place-items:center;padding:max(6vw,20px);z-index:9;text-align:center}
+#card p{font-size:clamp(28px,6vw,52px);line-height:1.35;font-weight:700;margin:0 0 30px;max-width:18em}
+#card button{background:#fff;color:var(--pri);font-weight:700;padding:0 28px}
+.flip{transform:scaleX(-1)}
+</style>
+</head><body>
+
+<div class="wrap" dir="rtl">
+  <header>
+    <h1>إشارة<span>.</span></h1>
+    <div class="tag">تكلّم أو اكتب، وتظهر الجملة بلغة الإشارة السعودية</div>
+    <button id="cardBtn" class="pri">بطاقة المتحدث</button>
+  </header>
+
+  <div class="inbar">
+    <button id="mic" aria-label="ابدأ الاستماع" title="الميكروفون"><svg viewBox="0 0 24 24"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.9V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.6a6 6 0 0 0 5-5.9Z"/></svg></button>
+    <textarea id="txt" rows="2" aria-label="الجملة">السلام عليكم كيف حالك؟ أنا سعيد بمعرفتك</textarea>
+    <button id="go" class="pri">ترجم</button>
+  </div>
+  <p class="hint" id="hint">جارٍ التحميل…</p>
+
+  <div class="stage">
+    <div class="shot" id="shot"></div>
+    <div class="bar" id="bar"><b id="w"></b><i id="we"></i></div>
+    <div class="desc" id="desc" hidden></div>
+    <div class="ctrl">
+      <button id="prev" aria-label="السابق">السابق</button>
+      <button id="play" class="pri" style="min-width:96px">إيقاف</button>
+      <button id="next" aria-label="التالي">التالي</button>
+      <button id="again">من البداية</button>
+      <span class="count" id="count"></span>
+    </div>
+  </div>
+  <div class="strip" id="strip"></div>
+
+  <section>
+    <h2>الإعدادات</h2>
+    <div class="opts">
+      <label class="opt"><input type="checkbox" id="optWord" checked> إظهار الكلمة تحت الإشارة</label>
+      <label class="opt"><input type="checkbox" id="optDesc"> إظهار وصف الحركة</label>
+      <label class="opt">السرعة <input type="range" id="optSpeed" min="1" max="6" step="0.5" value="3"> <b id="spv"></b></label>
+    </div>
+  </section>
+
+  <section>
+    <h2>مكتبة الإشارات</h2>
+    <input id="q" type="search" placeholder="ابحث عن كلمة أو عبارة">
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="log">
+    <h2>كلمات لم نجد لها إشارة</h2>
+    <ol id="logList"></ol>
+    <p class="hint" id="logEmpty">لا شيء بعد. كل كلمة غير موجودة تُسجَّل هنا لنضيفها لاحقاً.</p>
+    <button id="logClear">مسح السجل</button>
+  </section>
+
+  <p class="note">نموذج أولي: 101 إشارة من القاموس الإشاري السعودي للصم. المرادفات العامية مقترحة وتنتظر مراجعة أخصائي، وتهجئة الكلمات بالحروف تُضاف بعد استخراج صفحات الحروف.</p>
+</div>
+
+<div id="card" hidden dir="rtl"><div><p>مرحباً، أنا أصم وأستخدم لغة الإشارة.<br>من فضلك تكلّم ببطء، وبكلمات بسيطة وواضحة.</p><button id="cardClose">إغلاق</button></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let SIGNS=[],ENTRIES=[],seq=[],pos=0,playing=true,timer=null,cat='الكل';
+const opts=Object.assign({word:true,desc:false,speed:3},store.get('ishara-opts',{}));
+let log=store.get('ishara-log',{});
+
+const norm=s=>s.replace(/[ً-ْـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[؟?!.,،؛:"'()«»\-]/g,' ').replace(/\s+/g,' ').trim();
+const strip=t=>{let x=t.replace(/^(و|ف)(?=..)/,'');x=x.replace(/^(بال|وال|فال|كال|لل|ال)(?=..)/,'');return x};
+const tokEq=(a,b)=>a===b||strip(a)===strip(b);
+
+function build(){
+  ENTRIES=[];
+  for(const s of SIGNS){for(const p of [s.ar,...s.syn]){const t=norm(p).split(' ').filter(Boolean);if(t.length)ENTRIES.push({s,t})}}
+  ENTRIES.sort((a,b)=>b.t.length-a.t.length);
+}
+function translate(text){
+  const tk=norm(text).split(' ').filter(Boolean),out=[];let i=0;
+  while(i<tk.length){
+    const e=ENTRIES.find(e=>e.t.length<=tk.length-i&&e.t.every((w,j)=>tokEq(tk[i+j],w)));
+    if(e){out.push({s:e.s,text:tk.slice(i,i+e.t.length).join(' ')});i+=e.t.length}
+    else{out.push({s:null,text:tk[i]});log[tk[i]]=(log[tk[i]]||0)+1;i++}
+  }
+  store.set('ishara-log',log);renderLog();return out;
+}
+
+function show(){
+  const it=seq[pos];
+  if(!it){$('shot').innerHTML='<div class="miss"><b>اكتب جملة أو تكلّم</b></div>';$('w').textContent='';$('we').textContent='';$('count').textContent='';return}
+  if(it.s){$('shot').innerHTML=`<img src="${it.s.img}" alt="${esc(it.s.ar)}">`;$('w').textContent=it.s.ar;$('we').textContent=it.s.en;
+    $('desc').innerHTML=`<img src="${it.s.desc}" alt="وصف الحركة">`;}
+  else{$('shot').innerHTML=`<div class="miss"><b>${esc(it.text)}</b><small>لا توجد إشارة لهذه الكلمة بعد</small></div>`;$('w').textContent=it.text;$('we').textContent='';$('desc').innerHTML=''}
+  $('bar').hidden=!opts.word;$('desc').hidden=!opts.desc||!it.s;
+  $('count').textContent=`${pos+1} من ${seq.length}`;
+  [...$('strip').children].forEach((c,i)=>c.classList.toggle('cur',i===pos));
+}
+function schedule(){clearTimeout(timer);if(playing&&pos<seq.length-1)timer=setTimeout(()=>{pos++;show();schedule()},opts.speed*1000);else if(pos>=seq.length-1)setPlaying(false)}
+function setPlaying(v){playing=v;$('play').textContent=v?'إيقاف':'تشغيل';if(!v)clearTimeout(timer)}
+function run(text){
+  seq=translate(text);pos=0;
+  $('strip').innerHTML=seq.map((it,i)=>`<button class="chip ${it.s?'ok':'no'}" data-i="${i}">${esc(it.s?it.s.ar:it.text)}</button>`).join('');
+  const miss=seq.filter(x=>!x.s).length;
+  $('hint').textContent=seq.length?`${seq.length-miss} إشارة${miss?`، و${miss} كلمة بلا إشارة`:''}`:'';
+  setPlaying(seq.length>1);show();schedule();
+}
+$('strip').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;pos=+b.dataset.i;setPlaying(false);show()};
+$('go').onclick=()=>run($('txt').value);
+$('txt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();run($('txt').value)}};
+$('prev').onclick=()=>{if(pos>0){pos--;setPlaying(false);show()}};
+$('next').onclick=()=>{if(pos<seq.length-1){pos++;setPlaying(false);show()}};
+$('again').onclick=()=>{pos=0;setPlaying(true);show();schedule()};
+$('play').onclick=()=>{if(playing)setPlaying(false);else{if(pos>=seq.length-1)pos=0;setPlaying(true);show();schedule()}};
+
+const saveOpts=()=>store.set('ishara-opts',opts);
+$('optWord').checked=opts.word;$('optDesc').checked=opts.desc;$('optSpeed').value=opts.speed;$('spv').textContent=opts.speed+' ث';
+$('optWord').onchange=e=>{opts.word=e.target.checked;saveOpts();show()};
+$('optDesc').onchange=e=>{opts.desc=e.target.checked;saveOpts();show()};
+$('optSpeed').oninput=e=>{opts.speed=+e.target.value;$('spv').textContent=opts.speed+' ث';saveOpts()};
+
+$('cardBtn').onclick=()=>{$('card').hidden=false};
+$('cardClose').onclick=()=>{$('card').hidden=true};
+
+function renderLib(){
+  const q=norm($('q').value);
+  const list=SIGNS.filter(s=>(cat==='الكل'||s.cat===cat)&&(!q||[s.ar,...s.syn].some(p=>norm(p).includes(q))||s.en.toLowerCase().includes(q.toLowerCase())));
+  $('grid').innerHTML=list.map(s=>`<button class="cell" data-id="${s.id}"><img loading="lazy" src="${s.img}" alt=""><span>${esc(s.ar)}</span>${s.review?'<em>يحتاج مراجعة</em>':''}</button>`).join('')||'<p class="hint">لا نتائج</p>';
+}
+$('q').oninput=renderLib;
+$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;[...$('cats').children].forEach(x=>x.classList.toggle('cur',x===b));renderLib()};
+$('grid').onclick=e=>{const b=e.target.closest('.cell');if(!b)return;const s=SIGNS.find(x=>x.id==b.dataset.id);$('txt').value=s.ar;run(s.ar);window.scrollTo({top:0,behavior:'smooth'})};
+
+function renderLog(){
+  const items=Object.entries(log).sort((a,b)=>b[1]-a[1]);
+  $('logList').innerHTML=items.map(([w,n])=>`<li><span>${esc(w)}</span><b>${n}</b></li>`).join('');
+  $('logEmpty').hidden=items.length>0;
+}
+$('logClear').onclick=()=>{log={};store.set('ishara-log',log);renderLog()};
+
+/* speech: Web Speech API */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,listening=false;
+if(!SR){$('mic').style.opacity=.45}
+else{
+  rec=new SR();rec.lang='ar-SA';rec.interimResults=true;rec.continuous=true;
+  rec.onstart=()=>{listening=true;$('mic').classList.add('on');$('hint').textContent='أستمع… تكلّم الآن، واضغط الزر مرة أخرى للإيقاف.'};
+  rec.onend=()=>{listening=false;$('mic').classList.remove('on');if($('txt').value.trim())run($('txt').value)};
+  rec.onerror=e=>{const m={'not-allowed':'لم يُسمح بالميكروفون. اسمح له من إعدادات المتصفح أو اكتب الجملة.','no-speech':'لم أسمع شيئاً، حاول مرة أخرى.','network':'التعرّف على الكلام يحتاج اتصالاً بالإنترنت.'};$('hint').textContent=m[e.error]||'تعذّر الاستماع، حاول مرة أخرى.'};
+  let base='';
+  rec.onresult=e=>{let fin='',part='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fin+=r[0].transcript+' ';else part+=r[0].transcript}
+    if(fin){base=(base+' '+fin).trim();$('txt').value=base;run(base)}
+    if(part)$('hint').textContent='… '+part;};
+  $('mic').addEventListener('click',()=>{if(listening){rec.stop();return}base='';$('txt').value='';try{rec.start()}catch(err){}});
+}
+$('mic').addEventListener('click',()=>{if(!SR)$('hint').textContent='هذا المتصفح لا يدعم التعرّف على الكلام. استخدم Chrome أو Edge، أو اكتب الجملة.'});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+fetch('data.json').then(r=>r.json()).then(d=>{
+  SIGNS=d;build();
+  const cs=['الكل',...new Set(d.map(s=>s.cat))];
+  $('cats').innerHTML=cs.map((c,i)=>`<button class="chip ${i?'':'cur'}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  renderLib();renderLog();run($('txt').value);
+}).catch(()=>{$('hint').textContent='تعذّر تحميل الإشارات. أعد فتح الصفحة.'});
+}
+</script>
+
+</body></html>
