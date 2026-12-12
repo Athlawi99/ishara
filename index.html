@@ -79,13 +79,24 @@ h2{font-size:22px;margin:0 0 10px}
 #card{position:fixed;inset:0;background:var(--pri);color:#fff;display:grid;place-items:center;padding:max(6vw,20px);z-index:9;text-align:center}
 #card p{font-size:clamp(28px,6vw,52px);line-height:1.35;font-weight:700;margin:0 0 30px;max-width:18em}
 #card button{background:#fff;color:var(--pri);font-weight:700;padding:0 28px}
+#intro,#fb{position:fixed;inset:0;background:color-mix(in srgb,#000 55%,transparent);display:grid;place-items:center;padding:16px;z-index:10}
+.modal{background:var(--bg);color:var(--ink);border-radius:20px;max-width:560px;width:100%;padding:clamp(20px,4vw,34px);max-height:92vh;overflow:auto}
+.modal h2{font-size:clamp(24px,5vw,32px);line-height:1.25;margin:0 0 12px;color:var(--pri)}
+.modal p{font-size:clamp(18px,3.6vw,22px);line-height:1.7;margin:0 0 12px}
+.modal .q{font-weight:700;margin-top:18px}
+.ans{display:flex;gap:8px;flex-wrap:wrap}
+.ans button{flex:1 1 30%;font-size:18px;min-height:54px}
+.ans button.sel{background:var(--pri);color:#fff;border-color:var(--pri)}
+.modal .go{width:100%;margin-top:18px;min-height:56px;font-size:20px}
+#fbStats li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}
+#fbStats{list-style:none;padding:0;margin:0}
 </style>
 </head><body>
 <div class="wrap">
   <header>
     <h1>إشارة<span>.</span></h1>
     <div class="tag">تكلّم أو اكتب، وتظهر الجملة بلغة الإشارة السعودية</div>
-    <button id="cardBtn" class="pri">بطاقة المتحدث</button>
+    <button id="introBtn">رسالة البداية</button><button id="fbBtn">رأيك في التجربة</button><button id="cardBtn" class="pri">بطاقة المتحدث</button>
   </header>
 
   <div class="inbar">
@@ -133,6 +144,12 @@ h2{font-size:22px;margin:0 0 10px}
   </section>
 
   <section>
+    <h2>آراء المجرّبين</h2>
+    <ol id="fbStats"></ol>
+    <p class="hint" id="fbEmpty">لا توجد آراء بعد. تُحفظ الآراء على هذا الجهاز فقط.</p>
+  </section>
+
+  <section>
     <h2>كلمات لم نجد لها إشارة</h2>
     <ol id="logList"></ol>
     <p class="hint" id="logEmpty">لا شيء بعد. كل كلمة غير موجودة تُسجَّل هنا لنضيفها لاحقاً.</p>
@@ -142,6 +159,23 @@ h2{font-size:22px;margin:0 0 10px}
   <p class="note">نموذج أولي: 101 إشارة من القاموس الإشاري السعودي للصم. المرادفات العامية مقترحة وتنتظر مراجعة أخصائي، وتهجئة الكلمات بالحروف تُضاف لاحقاً.</p>
 </div>
 
+
+<div id="intro"><div class="modal" role="dialog" aria-labelledby="introT">
+  <h2 id="introT">أهلاً بك</h2>
+  <p>هذه نسخة تجريبية من تطبيق «إشارة»، يحوّل كلامي إلى صور بلغة الإشارة السعودية.</p>
+  <p>أرجو أن تجرّبه معي: أنا أتكلم، والإشارات تظهر لك على الشاشة.</p>
+  <p>بعد التجربة أريد أن أعرف: هل فهمتني؟ وهل التجربة جيدة؟</p>
+  <button class="pri go" id="introGo">ابدأ التجربة</button>
+</div></div>
+<div id="fb" hidden><div class="modal" role="dialog" aria-labelledby="fbT">
+  <h2 id="fbT">رأيك في التجربة</h2>
+  <p class="q">هل فهمتني؟</p>
+  <div class="ans" data-k="understand"><button data-v="نعم">نعم</button><button data-v="قليلاً">قليلاً</button><button data-v="لا">لا</button></div>
+  <p class="q">هل التجربة جيدة؟</p>
+  <div class="ans" data-k="good"><button data-v="جيدة">جيدة</button><button data-v="متوسطة">متوسطة</button><button data-v="ضعيفة">ضعيفة</button></div>
+  <button class="pri go" id="fbSave">حفظ الرأي</button>
+  <button class="go" id="fbClose">إغلاق</button>
+</div></div>
 <div id="card" hidden><div><p>مرحباً، أنا أصم وأستخدم لغة الإشارة.<br>من فضلك تكلّم ببطء، وبكلمات بسيطة وواضحة.</p><button id="cardClose">إغلاق</button></div></div>
 
 <script>
@@ -249,6 +283,21 @@ $('optSpeed').oninput=e=>{opts.speed=+e.target.value;$('spv').textContent=opts.s
 $('cardBtn').onclick=()=>{$('card').hidden=false};
 $('cardClose').onclick=()=>{$('card').hidden=true};
 
+
+/* intro + feedback */
+let fbs=store.get('ishara-fb',[]),cur_fb={};
+$('introGo').onclick=()=>{$('intro').hidden=true};
+$('introBtn').onclick=()=>{$('intro').hidden=false};
+$('fbBtn').onclick=()=>{cur_fb={};document.querySelectorAll('.ans button').forEach(b=>b.classList.remove('sel'));$('fb').hidden=false};
+$('fbClose').onclick=()=>{$('fb').hidden=true};
+document.querySelectorAll('.ans').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;cur_fb[g.dataset.k]=b.dataset.v;g.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b))});
+$('fbSave').onclick=()=>{if(!cur_fb.understand&&!cur_fb.good)return;const d=new Date();fbs.push({...cur_fb,t:d.toLocaleString('ar-SA')});store.set('ishara-fb',fbs);$('fb').hidden=true;renderFb();$('hint').textContent='شكراً، حُفظ رأيك.'};
+function renderFb(){
+  const c=(k,v)=>fbs.filter(f=>f[k]===v).length;
+  $('fbEmpty').hidden=fbs.length>0;
+  $('fbStats').innerHTML=fbs.length?[`عدد المجرّبين: ${fbs.length}`,`فهمني: نعم ${c('understand','نعم')} · قليلاً ${c('understand','قليلاً')} · لا ${c('understand','لا')}`,`التجربة: جيدة ${c('good','جيدة')} · متوسطة ${c('good','متوسطة')} · ضعيفة ${c('good','ضعيفة')}`].map(x=>`<li>${esc(x)}</li>`).join(''):'';
+}
+renderFb();
 /* library */
 function renderLib(){
   const q=norm($('q').value);
