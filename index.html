@@ -26,7 +26,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #txt{flex:1;font:inherit;font-size:18px;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--bg);color:var(--ink);resize:none;min-height:64px}
 .hint{font-size:13px;color:var(--mut);margin:6px 4px 0;min-height:1.4em}
 .stage{margin-top:14px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
-.shot{position:relative;height:min(56vh,460px);background:#fff}
+.shot{position:relative;aspect-ratio:350/178;background:#fff}
 .layer{position:absolute;inset:0;opacity:0;transition:opacity .28s ease}
 .layer.show{opacity:1}
 .layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
@@ -120,7 +120,6 @@ h2{font-size:22px;margin:0 0 10px}
     <h2>الإعدادات</h2>
     <div class="opts">
       <label class="opt"><input type="checkbox" id="optWord" checked> إظهار الكلمة تحت الإشارة</label>
-      <label class="opt"><input type="checkbox" id="optArr" checked> تحريك أسهم الحركة</label>
       <label class="opt"><input type="checkbox" id="optDesc"> إظهار وصف الحركة</label>
       <label class="opt">مدة الإشارة <input type="range" id="optSpeed" min="1.5" max="6" step="0.5" value="3"> <b id="spv"></b></label>
     </div>
@@ -217,7 +216,7 @@ function show(){
   }
   next.classList.add('show');old.classList.remove('show');front=1-front;
   $('bar').hidden=!opts.word;$('desc').hidden=!opts.desc||!(it&&it.s);
-  $('stage').classList.toggle('noarr',!opts.arr);
+  
   if(seg)$('count').textContent=`${pos+1} من ${seg.items.length}`;
   [...$('strip').children].forEach((c,k)=>c.classList.toggle('cur',k===pos));
   $('latest').hidden=queue.length<2;$('latest').textContent=`الأحدث (${queue.length} بالانتظار)`;
@@ -243,9 +242,8 @@ $('play').onclick=()=>{if(cur<0)return;if(playing){setPlaying(false);return}
 
 /* settings */
 const saveOpts=()=>store.set('ishara-opts',opts);
-$('optWord').checked=opts.word;$('optArr').checked=opts.arr;$('optDesc').checked=opts.desc;$('optSpeed').value=opts.speed;$('spv').textContent=opts.speed+' ث';
+$('optWord').checked=opts.word;$('optDesc').checked=opts.desc;$('optSpeed').value=opts.speed;$('spv').textContent=opts.speed+' ث';
 $('optWord').onchange=e=>{opts.word=e.target.checked;saveOpts();$('bar').hidden=!opts.word};
-$('optArr').onchange=e=>{opts.arr=e.target.checked;saveOpts();$('stage').classList.toggle('noarr',!opts.arr)};
 $('optDesc').onchange=e=>{opts.desc=e.target.checked;saveOpts();const it=hist[cur]&&hist[cur].items[pos];$('desc').hidden=!opts.desc||!(it&&it.s)};
 $('optSpeed').oninput=e=>{opts.speed=+e.target.value;$('spv').textContent=opts.speed+' ث';saveOpts()};
 $('cardBtn').onclick=()=>{$('card').hidden=false};
